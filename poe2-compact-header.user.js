@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         PoE 2 Trade — Compact Header
 // @namespace    skullcrabster/poe2
-// @version      1.1.1
+// @version      1.1.2
 // @description  Оставляет компактную шапку с логотипом и вкладками трейда, скрывает футер.
 // @match        https://pathofexile2.com/trade
 // @match        https://pathofexile2.com/trade?*
@@ -16,6 +16,8 @@
 GM_addStyle(`
 /* @match ограничивает страницы. Вкладки трейда могут появиться позже самой шапки. */
 #app {
+  padding-bottom: 50px;
+
   & > .account-bar,
   & > .poe2-nav > .poe2-nav__nav-section,
   & > footer.footer {
