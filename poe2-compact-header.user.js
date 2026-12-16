@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         PoE 2 Trade — Compact Header
 // @namespace    skullcrabster/poe2
-// @version      1.0.2
-// @description  Сохраняет логотип и вкладки трейда, скрывает остальную шапку.
+// @version      1.1.0
+// @description  Оставляет компактную шапку с логотипом и вкладками трейда, скрывает футер.
 // @match        https://pathofexile2.com/trade
 // @match        https://pathofexile2.com/trade?*
 // @match        https://pathofexile2.com/trade/*
@@ -14,9 +14,11 @@
 // ==/UserScript==
 
 GM_addStyle(`
-#app:has(> .poe2-nav .trade__navigation) {
+/* @match ограничивает страницы. Вкладки трейда могут появиться позже самой шапки. */
+#app {
   & > .account-bar,
-  & > .poe2-nav > .poe2-nav__nav-section {
+  & > .poe2-nav > .poe2-nav__nav-section,
+  & > footer.footer {
     display: none !important;
   }
 
@@ -27,6 +29,7 @@ GM_addStyle(`
     max-width: 1520px;
     min-width: 0;
     height: auto;
+    min-height: 58px;
     margin: 28px auto 0;
     padding: 0;
     background: none;
@@ -91,6 +94,9 @@ GM_addStyle(`
 
   /* В узком окне ставим логотип над вкладками. */
   @container trade-header (width < 880px) {
+    & > .poe2-nav:not(:has(> .poe2-nav__breadcrumbs)) > .poe2-nav__logo-container {
+      margin-bottom: 61px;
+    }
     & .poe2-nav__logo-container {
       position: relative;
       top: auto;
@@ -104,6 +110,7 @@ GM_addStyle(`
     }
     & .poe2-nav__breadcrumbs {
       height: auto;
+      min-height: 61px;
       padding-inline: 5%;
     }
   }
