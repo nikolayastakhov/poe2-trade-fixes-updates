@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         PoE 2 Trade — Compact Header
 // @namespace    skullcrabster/poe2
-// @version      1.1.2
+// @version      1.2.0
 // @description  Оставляет компактную шапку с логотипом и вкладками трейда, скрывает футер.
 // @match        https://pathofexile2.com/trade
 // @match        https://pathofexile2.com/trade?*
@@ -118,3 +118,32 @@ GM_addStyle(`
   }
 }
 `);
+
+(() => {
+  const observer = new MutationObserver(updateLogo);
+
+  // Сохраняем обычное поведение ссылки, даже если у сайта есть свой обработчик.
+  function followLink(event) {
+    event.stopPropagation();
+  }
+
+  function updateLogo() {
+    observer.disconnect();
+    const logo = document.querySelector('#app > .poe2-nav > a.poe2-nav__logo-container');
+    if (!logo) {
+      observer.observe(document, { childList: true, subtree: true });
+      return;
+    }
+
+    if (logo.getAttribute('href') !== '/trade') logo.setAttribute('href', '/trade');
+    logo.addEventListener('click', followLink, true);
+    observer.observe(logo, { attributeFilter: ['href'] });
+
+    // Следим за заменой ссылки и её родителей, не просматривая изменения выдачи.
+    for (let parent = logo.parentElement; parent; parent = parent.parentElement) {
+      observer.observe(parent, { childList: true });
+    }
+  }
+
+  updateLogo();
+})();
